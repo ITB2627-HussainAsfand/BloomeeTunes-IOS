@@ -1,7 +1,7 @@
 import 'dart:developer';
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io';
+import 'dart:io' as io;
 
 import 'package:Bloomee/core/adapters/track_adapter.dart';
 import 'package:Bloomee/core/models/exported.dart' hide MediaItem;
@@ -24,12 +24,13 @@ import 'package:Bloomee/services/meta_resolver/smart_track_replacement_service.d
 import 'package:Bloomee/services/discord_service.dart';
 import 'package:audio_service/audio_service.dart';
 import 'package:audio_session/audio_session.dart';
-import 'package:flutter/services.dart' show MethodChannel, MethodChannelException;
+import 'package:flutter/services.dart' show MethodChannel;
 import 'package:async/async.dart';
 import 'package:easy_debounce/easy_debounce.dart';
 import 'package:easy_debounce/easy_throttle.dart';
-import 'package:flutter/foundation.dart' show visibleForTesting;
+import 'package:flutter/foundation.dart' show visibleForTesting, kIsWeb, debugPrint;
 import 'package:rxdart/rxdart.dart';
+
 
 /// What a playlist's play button does (see
 /// [BloomeeMusicPlayer.playOrResumePlaylist]).
