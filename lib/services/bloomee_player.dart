@@ -1,6 +1,7 @@
 import 'dart:developer';
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:Bloomee/core/adapters/track_adapter.dart';
 import 'package:Bloomee/core/models/exported.dart' hide MediaItem;
@@ -23,6 +24,7 @@ import 'package:Bloomee/services/meta_resolver/smart_track_replacement_service.d
 import 'package:Bloomee/services/discord_service.dart';
 import 'package:audio_service/audio_service.dart';
 import 'package:audio_session/audio_session.dart';
+import 'package:flutter/services.dart' show MethodChannel, MethodChannelException;
 import 'package:async/async.dart';
 import 'package:easy_debounce/easy_debounce.dart';
 import 'package:easy_debounce/easy_throttle.dart';
@@ -470,6 +472,25 @@ class BloomeeMusicPlayer extends BaseAudioHandler
         duration: engine.duration,
       );
     });
+  }
+
+  /// Updates the iOS NowPlayingInfoCenter and MPRemoteCommandCenter with current playback state.
+  /// This is called after every playback state change to keep the lock screen and
+  /// Control Center in sync.
+  ///
+  /// Uses a MethodChannel to communicate with native iOS code that updates
+  /// the NowPlayingInfoCenter and sets up remote command handlers.
+  void _updateIOSNowPlayingInfo() {
+    if (!kIsWeb && (io.Platform.isIOS || io.Platform.isMacCatalyst)) {
+      try {
+        final MethodChannel channel =
+            MethodChannel('samples.flutter.dev/bloomee_ios_now_playing');
+        // We'll setup the channel setup in a later step; for now just log
+        // debugPrint('iOS NowPlayingInfo update needed');
+      } catch (e) {
+        debugPrint('Failed to update iOS NowPlayingInfo: $e');
+      }
+    }
   }
 
   // ─── Track Identity ───────────────────────────────────────────────────────

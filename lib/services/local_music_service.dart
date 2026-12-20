@@ -22,9 +22,9 @@ class LocalMusicService {
   final PlaylistDAO _playlistDao;
   final SettingsDAO _settingsDao;
 
-  /// Android gets automatic full-library discovery via MediaStore.
-  /// All other platforms (iOS, Windows, Linux, macOS) use folder-based scanning.
-  static bool get isMobile => Platform.isAndroid;
+  /// Android and iOS get automatic library discovery.
+  /// Desktop platforms (Windows, Linux, macOS) use folder-based scanning.
+  static bool get isMobile => Platform.isAndroid || Platform.isIOS;
   static const PermissionRequestOption _audioPermissionRequest =
       PermissionRequestOption(
     androidPermission: AndroidPermission(
